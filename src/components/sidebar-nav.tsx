@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -6,6 +7,8 @@ import {
   Plus,
   Heart,
   Search,
+  Upload,
+  DollarSign,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -45,6 +48,12 @@ export function SidebarNav() {
         </Button>
         <Button variant="ghost" className="justify-start gap-2">
           <Library className="h-4 w-4" /> Your Library
+        </Button>
+        <Button variant="ghost" className="justify-start gap-2">
+          <Upload className="h-4 w-4" /> Upload
+        </Button>
+        <Button variant="ghost" className="justify-start gap-2">
+          <DollarSign className="h-4 w-4" /> Earnings
         </Button>
       </nav>
 
