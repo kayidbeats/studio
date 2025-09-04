@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Kayid music',
-  description: 'Your personal music experience',
+  title: 'Kayid Music - Upload & Monetize Your Tracks',
+  description: 'The ultimate platform for musicians to upload videos, share their music, and track their earnings.',
 };
 
 export default function RootLayout({
