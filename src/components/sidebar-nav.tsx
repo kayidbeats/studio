@@ -1,6 +1,8 @@
 
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Home,
   Library,
@@ -15,8 +17,10 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Icons } from "./icons";
 import { Separator } from "./ui/separator";
+import { cn } from "@/lib/utils";
 
 export function SidebarNav() {
+  const pathname = usePathname();
   const playlists = [
     "Chill Mix",
     "Workout",
@@ -31,6 +35,14 @@ export function SidebarNav() {
     "Pop Rising"
   ];
 
+  const navLinks = [
+    { href: "/", icon: <Home className="h-4 w-4" />, label: "Home" },
+    { href: "/search", icon: <Search className="h-4 w-4" />, label: "Search" },
+    { href: "/library", icon: <Library className="h-4 w-4" />, label: "Your Library" },
+    { href: "/upload", icon: <Upload className="h-4 w-4" />, label: "Upload" },
+    { href: "/earnings", icon: <DollarSign className="h-4 w-4" />, label: "Earnings" },
+  ];
+
   return (
     <aside className="hidden lg:flex flex-col w-64 border-r bg-card/30 p-2 space-y-4">
       <div className="px-4 py-2">
@@ -40,21 +52,18 @@ export function SidebarNav() {
         </div>
       </div>
       <nav className="flex flex-col space-y-1 px-2">
-        <Button variant="secondary" className="justify-start gap-2">
-          <Home className="h-4 w-4" /> Home
-        </Button>
-        <Button variant="ghost" className="justify-start gap-2">
-          <Search className="h-4 w-4" /> Search
-        </Button>
-        <Button variant="ghost" className="justify-start gap-2">
-          <Library className="h-4 w-4" /> Your Library
-        </Button>
-        <Button variant="ghost" className="justify-start gap-2">
-          <Upload className="h-4 w-4" /> Upload
-        </Button>
-        <Button variant="ghost" className="justify-start gap-2">
-          <DollarSign className="h-4 w-4" /> Earnings
-        </Button>
+        {navLinks.map((link) => (
+          <Button
+            key={link.href}
+            asChild
+            variant={pathname === link.href ? "secondary" : "ghost"}
+            className="justify-start gap-2"
+          >
+            <Link href={link.href}>
+              {link.icon} {link.label}
+            </Link>
+          </Button>
+        ))}
       </nav>
 
       <div className="flex flex-col space-y-2 px-2">
